@@ -1,0 +1,51 @@
+# Base 오픈웨이트 모델(Inkling / Qwen / Llama 등) bf16 LoRA 학습 설정
+run_name: base-model-bf16-lora
+seed: 42
+output_dir: outputs/base-model-bf16-lora
+
+model:
+  # 원하는 Base 오픈웨이트 모델 ID로 교체하세요 (먼저 `uv run llm-inspect <model_id> --load-meta`로 target_modules 확인)
+  id: Qwen/Qwen2.5-3B
+  load_in_4bit: false
+  attn_implementation: sdpa
+  trust_remote_code: false
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+dataset:
+  path: data/sample_sft.jsonl
+  val_ratio: 0.0
+
+training:
+  epochs: 3
+  batch_size: 2
+  grad_accum: 8
+  learning_rate: 1.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  max_seq_length: 2048
+  gradient_checkpointing: true
+  logging_steps: 5
+  save_strategy: epoch
+  optim: adamw_torch
+
+wandb:
+  enabled: true
+  project: llm-lora-lab
+
+hub:
+  push_to_hub: false
+  repo_id: 03solpy/base-model-bf16-lora
+  private: true

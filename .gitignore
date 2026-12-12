@@ -1,0 +1,42 @@
+# Python & uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets & local env
+.env
+.env.local
+*.pem
+*.key
+
+# Large artifacts, weights, datasets, logs
+outputs/
+checkpoints/
+models/
+wandb/
+runs/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+*.onnx
+*.h5
+*.keras
+
+# Local reference materials & archives
+자료/
+archive/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS & Editor & Local Agent Skills
+.DS_Store
+Thumbs.db
+.vscode/
+.agents/

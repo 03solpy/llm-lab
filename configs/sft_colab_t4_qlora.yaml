@@ -1,0 +1,52 @@
+# Google Colab 무료 T4 (15GB VRAM, fp16 전용) 최적화 QLoRA 설정
+# sft_lora.py가 T4의 bf16 미지원을 자동 감지해 fp16으로 학습합니다.
+run_name: colab-t4-qlora-demo
+seed: 42
+output_dir: outputs/colab-t4-qlora-demo
+
+model:
+  # 라이선스 승인 없이 바로 테스트 가능한 1.5B 모델 (Gemma 3/4 승인 후 google/gemma-3-4b-it 등으로 교체 가능)
+  id: Qwen/Qwen2.5-1.5B-Instruct
+  load_in_4bit: true
+  attn_implementation: sdpa
+  trust_remote_code: false
+
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+dataset:
+  path: data/sample_sft.jsonl
+  val_ratio: 0.0
+
+training:
+  epochs: 3
+  batch_size: 1
+  grad_accum: 8
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  max_seq_length: 1024
+  gradient_checkpointing: true
+  logging_steps: 1
+  save_strategy: epoch
+  optim: paged_adamw_8bit
+
+wandb:
+  enabled: true
+  project: llm-lora-lab
+
+hub:
+  push_to_hub: false
+  repo_id: 03solpy/colab-t4-qlora-demo
+  private: true

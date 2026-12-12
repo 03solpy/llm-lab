@@ -1,0 +1,51 @@
+# Gemma 계열 4-bit QLoRA SFT 설정 (RunPod RTX 4090 / GCP L4 24GB 기준)
+run_name: gemma3-4b-qlora-demo
+seed: 42
+output_dir: outputs/gemma3-4b-qlora-demo
+
+model:
+  # Gemma 4 또는 Gemma 3 오픈웨이트 모델 ID로 교체하세요 (HF_TOKEN + 라이선스 동의 필요)
+  id: google/gemma-3-4b-it
+  load_in_4bit: true
+  attn_implementation: sdpa
+  trust_remote_code: false
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+dataset:
+  path: data/sample_sft.jsonl
+  val_ratio: 0.0
+
+training:
+  epochs: 3
+  batch_size: 2
+  grad_accum: 8
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  max_seq_length: 2048
+  gradient_checkpointing: true
+  logging_steps: 5
+  save_strategy: epoch
+  optim: paged_adamw_8bit
+
+wandb:
+  enabled: true
+  project: llm-lora-lab
+
+hub:
+  push_to_hub: false
+  repo_id: 03solpy/gemma3-4b-qlora-demo
+  private: true
