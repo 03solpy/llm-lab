@@ -87,9 +87,11 @@ uv run llm-merge \
   --output outputs/gemma3-4b-merged
 ```
 
-## 3. 추천 학습 로드맵
+## 3. 소크라테스식 Stage 1~6 커리큘럼
 
-1. **원리 체감**: [notebooks/01_model_anatomy_and_manual_lora.ipynb](notebooks/01_model_anatomy_and_manual_lora.ipynb)를 실행해 오픈웨이트 모델의 GQA/MLP 구조와 순수 PyTorch `LoRALinear`의 `merge()` 동치성을 직접 확인합니다.
-2. **오픈웨이트 비교 해부**: `uv run llm-inspect <model_id> --load-meta`로 Gemma, Inkling, Qwen 등 여러 모델의 레이어 구성과 파라미터 비중을 비교합니다.
-3. **실전 LoRA 튜닝**: `data/`에 나만의 JSONL 데이터셋을 만들고 `configs/` YAML의 `r`, `alpha`, `target_modules`, `learning_rate`를 하나씩 바꾸며 W&B에서 loss 곡선과 샘플 출력을 비교합니다.
-4. **병합 및 로컬 구동**: 완성된 어댑터를 병합해 GGUF(Q4_K_M)로 변환한 뒤 로컬 RTX 3060 Ti(8GB)의 Ollama에서 직접 대화해 봅니다.
+전체 학습 지도와 각 단계별 소크라테스 예측 질문·통과 기준은 [curriculum/ROADMAP.md](curriculum/ROADMAP.md)에 정리되어 있습니다.
+
+- **튜터 진행 규칙**: [curriculum/SOCRATIC_TUTOR.md](curriculum/SOCRATIC_TUTOR.md) (채팅에서 `"Stage 1 튜터링 시작하자"`로 바로 시작)
+- **Stage 1 (오늘 시작, `$0` 로컬)**: [stage_01.md](curriculum/stage_01.md) · [stage01_pytorch_training_loop.ipynb](notebooks/stage01_pytorch_training_loop.ipynb)
+- **Stage 2 (`$0` 로컬)**: [stage_02.md](curriculum/stage_02.md) · [stage02_mini_transformer.ipynb](notebooks/stage02_mini_transformer.ipynb)
+- **Stage 3~6**: [stage_03.md](curriculum/stage_03.md) → [stage_04.md](curriculum/stage_04.md) → [stage_05.md](curriculum/stage_05.md) → [stage_06.md](curriculum/stage_06.md)
